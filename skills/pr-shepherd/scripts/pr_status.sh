@@ -27,6 +27,24 @@ else
   echo "BOT_REVIEW current: last $bot activity $last_bot"
 fi
 
+# Is there an automated Claude review workflow on the base branch at all?
+base=$(gh pr view "$pr" -R "$repo" --json baseRefName -q .baseRefName)
+wf=$(gh api "repos/$repo/contents/.github/workflows?ref=$base" --jq '.[].name' 2>/dev/null | grep -i -E 'claude' | paste -sd, -)
+echo "REVIEW_WORKFLOW ${wf:-none}"
+
+# Reviews by anyone other than the PR author (humans, bots), plus earlier pr-shepherd self-reviews.
+author=$(gh pr view "$pr" -R "$repo" --json author -q .author.login)
+others=$(gh api --paginate "repos/$repo/pulls/$pr/reviews" \
+  --jq ".[] | select(.user.login != \"$author\") | \"\(.user.login)@\(.submitted_at)\"" 2>/dev/null | sort -u | paste -sd' ' -)
+self_sha=$(gh api --paginate "repos/$repo/issues/$pr/comments" \
+  --jq '.[] | select(.body | contains("<!-- pr-shepherd:reviewed")) | .body' 2>/dev/null \
+  | grep -o -E 'pr-shepherd:reviewed sha=[0-9a-f]+' | tail -1 | sed 's/.*sha=//')
+head_sha=$(gh pr view "$pr" -R "$repo" --json headRefOid -q .headRefOid)
+echo "REVIEWS author=$author others=[${others}] shepherd=${self_sha:+${self_sha:0:7}}${self_sha:-none}$( [[ -n $self_sha && $head_sha != $self_sha* ]] && echo ' (older than head)')"
+if [[ -z $last_bot && -z $others && -z $self_sha ]]; then
+  echo "UNREVIEWED nobody has reviewed this PR"
+fi
+
 # Review threads. replied=yes when someone other than the thread's opener commented last.
 gh api graphql -F owner="$owner" -F name="$name" -F n="$pr" -f query='
 query($owner:String!,$name:String!,$n:Int!){repository(owner:$owner,name:$name){pullRequest(number:$n){
