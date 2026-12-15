@@ -10,8 +10,8 @@
     {
       "name": "lharbers",
       "source": "./",
-      "description": "Personal Claude Code skills: R ggplot2 house plotting style, and more to come.",
-      "version": "0.1.0",
+      "description": "Personal Claude Code skills: R ggplot2 house style, GitHub PR shepherding, and a /maintain command.",
+      "version": "0.2.0",
       "category": "productivity",
       "author": {
         "name": "Luuk Harbers",
