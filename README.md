@@ -6,7 +6,14 @@ Personal [Claude Code](https://claude.com/claude-code) skills, packaged as a plu
 
 | Skill | What it does |
 |---|---|
+| `pr-shepherd` | Take GitHub PRs to merged: mark ready, get the `claude[bot]` review (and re-trigger it), answer threads, separate CI flakes from real failures, merge with a merge commit when authorised. Ships `wait_checks.sh` (background CI wait, stale-head detection) and `pr_status.sh` (bot-review freshness, thread status). |
 | `r-ggplot-style` | House style for ggplot2 figures in R: cowplot theme, ggsci/viridis colors, grounded bar plots, point-count-aware box/violin plots, patchwork panels, `save_and_plot()` export. |
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/lharbers:maintain [task]` | Owner/long-term-maintainer mode: audit or take on a task, implement via subagents with model/effort chosen per agent, 2–3 at a time, PRs not main, one-line comments. |
 
 ## Install
 
@@ -25,6 +32,6 @@ To pull in updates later:
 
 ## Adding a skill
 
-1. Create `skills/<name>/SKILL.md` (plus any `scripts/` or reference files it uses).
+1. Create `skills/<name>/SKILL.md` (plus any `scripts/` or reference files it uses), or `commands/<name>.md` for a slash command.
 2. Bump `version` in both `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, otherwise installed copies won't update.
 3. Add a row to the table above, commit, and push.
