@@ -1,6 +1,6 @@
 ---
 name: pr-shepherd
-description: Use when asked to look after GitHub pull requests until they are done — "check PRs", "mark them ready", "wait for the review and address it", "make sure CI is green", "merge when everything is green", "monitor the automated review", or after opening a PR in a repo where the user wants follow-through. Covers marking ready, getting the claude[bot] PR review (and re-triggering it), replying to and resolving review threads, telling CI flakes from real failures, rerunning failed jobs, and merging with a merge commit — across one PR or all open PRs, one subagent per PR. Built for the IntGenomicsLab repos (lrsomatic, lrsomatic_report, lrsinglecell, lasco/scphasedcn, ggmethylation) and nf-core/modules, but works on any repo with gh.
+description: Use when asked to look after GitHub pull requests until they are done — "check PRs", "mark them ready", "wait for the review and address it", "make sure CI is green", "merge when everything is green", "monitor the automated review", or after opening a PR in a repo where the user wants follow-through. Covers marking ready, getting the claude[bot] PR review (and re-triggering it), running a medium-effort /code-review in a subagent when nobody has reviewed the PR, replying to and resolving review threads, telling CI flakes from real failures, rerunning failed jobs, and merging with a merge commit — across one PR or all open PRs, one subagent per PR. Built for the IntGenomicsLab repos (lrsomatic, lrsomatic_report, lrsinglecell, lasco/scphasedcn, ggmethylation) and nf-core/modules, but works on any repo with gh.
 ---
 
 # PR shepherd
@@ -15,7 +15,9 @@ Scripts (run with bash, both read-only):
   4 no checks appeared. **Run it with `run_in_background: true`** and wait for the notification;
   never write your own `until gh pr checks …` loop and never poll by hand.
 - `scripts/pr_status.sh <pr> [owner/repo]` — draft/mergeable state, whether the claude[bot] review
-  covers the head commit, and every review thread (OPEN/resolved/outdated, root comment id, replied).
+  covers the head commit, whether the repo has a Claude review workflow (`REVIEW_WORKFLOW`), reviews
+  by anyone but the author and earlier pr-shepherd self-reviews (`REVIEWS`), an `UNREVIEWED` line when
+  nobody has reviewed it, and every review thread (OPEN/resolved/outdated, root comment id, replied).
 
 ## Authority
 
@@ -49,6 +51,21 @@ Scripts (run with bash, both read-only):
      after posting; the review is there, don't re-run (duplicates).
    - Read a failing job: `gh run view <run> --log-failed | tail -200` or
      `gh api repos/O/R/actions/jobs/<job>/logs | tail -300`.
+4a. **Nobody reviewed it → review it yourself.** Every PR gets at least one review before merging.
+   If `pr_status.sh` prints `UNREVIEWED` and either `REVIEW_WORKFLOW none`, or the bot was asked
+   (`@claude review`, PR not a draft) and still hasn't posted once its `review` check finished (or
+   after ~15 min with no `review` check at all), run the built-in review in a subagent:
+   - `Agent` with `effort: "medium"` (the user asked for medium), brief: "In a checkout of <repo>, invoke
+     the `code-review` skill with args `medium <PR number> --comment` so findings are posted as
+     inline PR comments. Report each finding (file:line, one line) and whether it was posted."
+     The subagent posts via the user's `gh` account. Never `max` or `ultra` unless the user asks.
+   - When it returns, post the marker so later runs don't review the same commit again:
+     `gh pr comment N --body "<!-- pr-shepherd:reviewed sha=<full head sha> -->Reviewed with /code-review (medium) at <short sha>: <k> findings."`
+   - Its findings are threads now: handle them in step 6 like any other review. If it found
+     nothing, that still counts as the review.
+   - A PR already reviewed by a human, another bot, or a shepherd marker for an earlier commit does
+     not need a new self-review unless the later commits changed substantially (new files or logic,
+     not just review fixes).
 5. **Flake or real?** Rerun once (`gh run rerun <run> --failed`, only after the run has finished)
    before debugging when the log shows a known flake:
    - nf-test docker shard hanging to the 6 h timeout; `short read … unexpected EOF` / exit 125 on
@@ -69,7 +86,8 @@ Scripts (run with bash, both read-only):
    - Keep code comments to one short line; evidence and reasoning go in the reply / PR body.
 7. **Stale head.** If checks never start for your new commit, `wait_checks.sh` exits 3 (PR head ≠
    branch head): GitHub dropped the push. Push `git commit --allow-empty -m "ci: retrigger"`.
-8. **Merge** when: all checks pass (skips are fine), the bot review covers the head commit, every
+8. **Merge** when: all checks pass (skips are fine), at least one review exists (claude[bot] covering
+   the head commit, a human/other reviewer, or a step-4a self-review) and `UNREVIEWED` is gone, every
    thread is resolved or replied to, `mergeable=MERGEABLE`, and the user authorised merging.
    `gh pr merge N --merge` (merge commit, keep the branch unless the repo deletes it). Then confirm
    `gh pr view N --json state,mergeCommit`.

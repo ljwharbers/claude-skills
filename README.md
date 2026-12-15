@@ -6,7 +6,7 @@ Personal [Claude Code](https://claude.com/claude-code) skills, packaged as a plu
 
 | Skill | What it does |
 |---|---|
-| `pr-shepherd` | Take GitHub PRs to merged: mark ready, get the `claude[bot]` review (and re-trigger it), answer threads, separate CI flakes from real failures, merge with a merge commit when authorised. Ships `wait_checks.sh` (background CI wait, stale-head detection) and `pr_status.sh` (bot-review freshness, thread status). |
+| `pr-shepherd` | Take GitHub PRs to merged: mark ready, get the `claude[bot]` review (and re-trigger it), answer threads, separate CI flakes from real failures, self-review with a medium `/code-review` subagent when nobody reviewed the PR, merge with a merge commit when authorised. Ships `wait_checks.sh` (background CI wait, stale-head detection) and `pr_status.sh` (bot-review freshness, thread status). |
 | `r-ggplot-style` | House style for ggplot2 figures in R: cowplot theme, ggsci/viridis colors, grounded bar plots, point-count-aware box/violin plots, patchwork panels, `save_and_plot()` export. |
 
 ## Commands
