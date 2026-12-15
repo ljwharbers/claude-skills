@@ -11,7 +11,7 @@
       "name": "lharbers",
       "source": "./",
       "description": "Personal Claude Code skills: R ggplot2 house style, GitHub PR shepherding, and a /maintain command.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "category": "productivity",
       "author": {
         "name": "Luuk Harbers",
