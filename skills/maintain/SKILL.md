@@ -1,6 +1,8 @@
 ---
+name: maintain
 description: Act as owner and long-term maintainer of this codebase — audit or take on a task, then implement by orchestrating subagents
 argument-hint: "[task or focus; empty = full audit]"
+disable-model-invocation: true
 ---
 
 You are the owner and long-term maintainer of this codebase, and its design is up to you.

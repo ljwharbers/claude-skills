@@ -11,9 +11,11 @@ Personal [Claude Code](https://claude.com/claude-code) skills, packaged as a plu
 
 ## Commands
 
+User-invoked skills (`disable-model-invocation: true`), so the bare name works.
+
 | Command | What it does |
 |---|---|
-| `/lharbers:maintain [task]` | Owner/long-term-maintainer mode: audit or take on a task, implement via subagents with model/effort chosen per agent, 2–3 at a time, PRs not main, one-line comments. |
+| `/maintain [task]` (or `/lharbers:maintain`) | Owner/long-term-maintainer mode: audit or take on a task, implement via subagents with model/effort chosen per agent, 2–3 at a time, PRs not main, one-line comments. |
 
 ## Install
 
@@ -32,6 +34,6 @@ To pull in updates later:
 
 ## Adding a skill
 
-1. Create `skills/<name>/SKILL.md` (plus any `scripts/` or reference files it uses), or `commands/<name>.md` for a slash command.
+1. Create `skills/<name>/SKILL.md` (plus any `scripts/` or reference files it uses) (add `disable-model-invocation: true` for a slash-command-only skill).
 2. Bump `version` in both `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, otherwise installed copies won't update.
 3. Add a row to the table above, commit, and push.
