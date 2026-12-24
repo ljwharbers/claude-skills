@@ -1,7 +1,7 @@
 {
   "name": "lharbers",
-  "description": "Personal Claude Code skills: R ggplot2 house style, GitHub PR shepherding, headless HTML report checking, and a /maintain command.",
-  "version": "0.3.0",
+  "description": "Personal Claude Code skills: R ggplot2 house style, GitHub PR shepherding, headless HTML report checking, scientific writing in the house voice, and a /maintain command.",
+  "version": "0.4.0",
   "author": {
     "name": "Luuk Harbers",
     "email": "luuk.harbers@vib.be"
@@ -9,5 +9,5 @@
   "homepage": "https://github.com/ljwharbers/claude-skills",
   "repository": "https://github.com/ljwharbers/claude-skills",
   "license": "MIT",
-  "keywords": ["r", "ggplot2", "plotting", "github", "pull-requests", "ci", "html", "playwright", "reports"]
+  "keywords": ["r", "ggplot2", "plotting", "github", "pull-requests", "ci", "html", "playwright", "reports", "scientific-writing", "manuscripts", "grants"]
 }
