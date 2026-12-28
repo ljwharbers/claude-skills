@@ -22,6 +22,8 @@ co-wrote the original draft).
 
 ## Signature moves
 
+Several of these are capped in ai-style.md ("Caps on the user's own phrases").
+
 **Paragraph openers (motivation first):**
 - "To assess/test/explore whether…, we…"
 - "To this end, we…"
@@ -47,7 +49,8 @@ co-wrote the original draft).
 Furthermore, In addition, Importantly. Sparingly: Interestingly, Moreover.
 
 **Verbs the user reaches for:** leverage, enable, demonstrate, reveal, highlight, assess,
-explore, sought, uncover, characterize, profile, streamline.
+explore, sought, uncover, characterize, profile, streamline. Leverage, highlight, uncover and
+streamlined are capped in ai-style.md.
 
 **Lab vocabulary:** cost-effective, scalable, versatile, streamlined, high-quality,
 off-the-shelf, easily implementable, backwards compatible, proof-of-concept,
@@ -75,7 +78,7 @@ might not have been detected…".
 
 - Oxford comma: "genome, chromatin accessibility, and full-length transcriptomes".
 - Unspaced em-dash around an inserted name or definition: "a streamlined workflow—COVseq—which".
-  Use dashes sparingly: at most one pair per paragraph.
+  At most one pair per document, for the method name; otherwise commas or parentheses.
 - En-dash for ranges: "5–56", "Fig. 2a–f".
 - Inline enumerations: "(i) …, (ii) …, and (iii) …".
 - "e.g.," and "i.e.," inside parentheses, with a comma after.
@@ -116,11 +119,13 @@ Habits in the source papers that reviewers or editors flag:
 - "leveraging on" → "leveraging".
 - "novel" → "new", "previously undescribed", or drop it (the user's earlier papers avoid it).
 - Mixed "visualization"/"visualisation" in one document → pick one.
-- Unevenly spaced dashes ("gain –suggesting isochromosome formation– only") → unspaced em-dashes.
+- Unevenly spaced dashes ("gain –suggesting isochromosome formation– only") → commas or parentheses.
 - "analyzes" as a plural noun → "analyses".
 - Emotive adverbs in a research paper ("tragically", "clearly shows") → state the fact.
 
 ## Avoid
+
+See also ai-style.md for sentence, claim and structure habits.
 
 delve, intricate, tapestry, underscore (as "highlight"), pivotal, crucial (overused),
 landscape (as filler), paradigm (as praise), unprecedented, groundbreaking,
