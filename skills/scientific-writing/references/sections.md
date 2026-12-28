@@ -71,7 +71,8 @@ sentences. Moves:
 - **Paragraph architecture**: rationale ("To assess whether…") → approach ("we sequenced…/
   we applied X to…") → result with numbers and call-out → interpretation ("…, suggesting
   that…"). A concrete example, then the cohort-level generalisation, works well.
-- **Subsection close**: one summary sentence ("Taken together, …").
+- **Subsection close**: one summary sentence per subsection, not per paragraph. "Taken
+  together, …" is one option; stating the conclusion directly is another.
 - **Transitions** chain the narrative: "Having demonstrated…, we sought to…",
   "Prompted by these findings…", "We next wondered whether…".
 - **Tool-paper order**: overview/schematic (Fig. 1; its own short subsection of 1–2

@@ -25,11 +25,13 @@ computational genomics papers (*Nature*, *Nat Genet*, *Nat Biotechnol*, *Nat Met
      section cannot be drafted without; otherwise draft with placeholders.
 2. **Read the references** before writing:
    - `references/voice.md`: always.
+   - `references/ai-style.md`: always.
    - `references/sections.md`: the part for this section.
    - `references/conventions.md`: whenever numbers, statistics, figures or software appear.
 3. **Draft** the text.
-4. **Self-check** against `references/checklist.md`, item by item, and fix what fails. Do not
-   show the checklist unless asked; show the corrected text.
+4. **Self-check** against `references/checklist.md`, item by item, and fix what fails. Then
+   reread the draft once only for the AI-style habits in `references/ai-style.md`. Do not show
+   the checklist unless asked; show the corrected text.
 5. **Return** the text, then a short **Open items** list: every placeholder, every claim that
    needs a citation or number from the user, and any choice you made that they may want to
    change (spelling variant, paper type, length).
