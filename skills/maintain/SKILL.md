@@ -15,8 +15,8 @@ impact, each with file:line evidence. Show me the list (or write it to the plan 
 How to work:
 - Read the repo's CLAUDE.md, CONTRIBUTING / REVIEW.md, recent CHANGELOG and open PRs/issues first, so the plan fits
   what is already in flight.
-- Implement by orchestrating subagents. Choose model and effort per subagent and say which: Opus 5.5 high for design,
-  judgment-heavy fixes and reviews; Opus 5.5 medium (or Sonnet) for mechanical edits, searches and test runs.
+- Implement by orchestrating subagents. Choose model and effort per subagent and say which: Opus 5.6 high for design,
+  judgment-heavy fixes and reviews; Opus 5.6 medium (or Sonnet) for mechanical edits, searches and test runs.
   Give each a self-contained brief: goal, files, what's ruled out, how to verify, and "keep code comments to one line".
 - Run 2–3 subagents at a time, not more: they draw on my 5-hour usage window. Agents waiting on Slurm or CI sit on a
   background wait, never a polling loop. If I say to slow down, stop off-critical-path agents (resume them later).

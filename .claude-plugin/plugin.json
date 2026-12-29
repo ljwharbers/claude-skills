@@ -1,7 +1,7 @@
 {
   "name": "lharbers",
   "description": "Personal Claude Code skills: R ggplot2 house style, GitHub PR shepherding, headless HTML report checking, scientific writing in the house voice, and a /maintain command.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "author": {
     "name": "Luuk Harbers",
     "email": "luuk.harbers@vib.be"
